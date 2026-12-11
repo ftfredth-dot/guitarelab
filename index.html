@@ -190,18 +190,25 @@
       <section id="view-practice" class="view">
         <h2 class="view-title">Pratique</h2>
         <div class="practice-modes">
+          <button class="practice-card" data-mode="fretboard">
+            <span class="p-icon">🎸</span>
+            <div>
+              <h3>Notes sur le manche</h3>
+              <p>Vois où placer tes doigts</p>
+            </div>
+          </button>
+          <button class="practice-card" data-mode="songs">
+            <span class="p-icon">🎶</span>
+            <div>
+              <h3>Mode chanson</h3>
+              <p>Progressions d'accords simples</p>
+            </div>
+          </button>
           <button class="practice-card" data-mode="notes">
             <span class="p-icon">🎹</span>
             <div>
               <h3>Notes à vide</h3>
               <p>Joue la note demandée</p>
-            </div>
-          </button>
-          <button class="practice-card" data-mode="fretboard">
-            <span class="p-icon">🎸</span>
-            <div>
-              <h3>Notes sur le manche</h3>
-              <p>Visualise et joue les notes</p>
             </div>
           </button>
           <button class="practice-card" data-mode="chords">
@@ -249,6 +256,7 @@
   <script src="js/pitch.js"></script>
   <script src="js/chords-data.js"></script>
   <script src="js/lessons-data.js"></script>
+  <script src="js/songs-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

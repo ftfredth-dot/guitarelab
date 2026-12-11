@@ -1130,3 +1130,336 @@ html, body {
 .flash-correct {
   animation: correctFlash 0.5s ease;
 }
+
+/* ===== CLEAR FRETBOARD (learning focused) ===== */
+.fb-lesson {
+  margin: 12px 0 20px;
+}
+.fb-instruction {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.fb-instruction .fb-big-note {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: var(--gradient-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+.fb-instruction .fb-where {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 600;
+}
+.fb-instruction .fb-where strong {
+  color: #e879f9;
+}
+
+/* Guitar neck visual */
+.neck {
+  background: linear-gradient(180deg, #4a2d6e 0%, #2a1845 40%, #1e1035 100%);
+  border-radius: 16px;
+  padding: 16px 10px 12px;
+  border: 2px solid rgba(168, 85, 247, 0.35);
+  box-shadow: inset 0 2px 12px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.3);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.neck-inner {
+  min-width: 320px;
+}
+.neck-frets-header {
+  display: flex;
+  padding-left: 36px;
+  margin-bottom: 4px;
+}
+.neck-fret-num {
+  flex: 1;
+  min-width: 42px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.neck-string {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  position: relative;
+}
+.neck-string-name {
+  width: 36px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #e879f9;
+  text-align: center;
+  flex-shrink: 0;
+}
+.neck-string-line {
+  position: absolute;
+  left: 36px;
+  right: 4px;
+  height: 2px;
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa);
+  opacity: 0.5;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.neck-string:nth-child(2) .neck-string-line { height: 1.5px; opacity: 0.45; }
+.neck-string:nth-child(3) .neck-string-line { height: 1.5px; opacity: 0.4; }
+.neck-string:nth-child(4) .neck-string-line { height: 2px; opacity: 0.5; }
+.neck-string:nth-child(5) .neck-string-line { height: 2.5px; opacity: 0.55; }
+.neck-string:nth-child(6) .neck-string-line { height: 3px; opacity: 0.6; }
+.neck-string:nth-child(7) .neck-string-line { height: 3.5px; opacity: 0.65; }
+
+.neck-cells {
+  display: flex;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+.neck-cell {
+  flex: 1;
+  min-width: 42px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: default;
+}
+.neck-cell::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1.5px;
+  background: rgba(255,255,255,0.15);
+}
+.neck-cell:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 4px;
+  background: #f8f0ff;
+  border-radius: 1px;
+  z-index: 2;
+}
+
+/* Note finger marker */
+.neck-finger {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: transparent;
+  color: transparent;
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 3;
+}
+.neck-finger.target {
+  background: var(--gradient-purple);
+  color: white;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.4), 0 0 20px rgba(168, 85, 247, 0.5);
+  animation: fingerPulse 1.4s ease-in-out infinite;
+}
+.neck-finger.open-target {
+  background: transparent;
+  border: 3px solid #e879f9;
+  color: #e879f9;
+  box-shadow: 0 0 12px rgba(232, 121, 249, 0.4);
+  animation: fingerPulse 1.4s ease-in-out infinite;
+}
+.neck-finger.correct {
+  background: var(--success) !important;
+  border-color: var(--success) !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.6) !important;
+  animation: none !important;
+  transform: scale(1.15);
+}
+.neck-finger.show-all {
+  background: rgba(168, 85, 247, 0.25);
+  color: #e9d5ff;
+  font-size: 0.65rem;
+}
+
+@keyframes fingerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* Position legend */
+.fb-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.fb-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fb-legend .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.fb-legend .dot.target { background: var(--gradient-purple); }
+.fb-legend .dot.open {
+  background: transparent;
+  border: 2px solid #e879f9;
+}
+
+/* ===== SONG MODE ===== */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.song-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-align: left;
+  color: var(--text);
+  width: 100%;
+}
+.song-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+.song-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--gradient-purple);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.song-info h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.song-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.song-badge {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(168, 85, 247, 0.2);
+  color: #e879f9;
+  padding: 4px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Song player */
+.song-player {
+  text-align: center;
+}
+.song-now {
+  margin-bottom: 16px;
+}
+.song-chord-big {
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: var(--gradient-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  min-height: 1.1em;
+  transition: transform 0.2s;
+}
+.song-chord-big.change {
+  animation: chordPop 0.35s ease;
+}
+@keyframes chordPop {
+  0% { transform: scale(0.7); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.song-chord-next {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.song-diagram {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 16px;
+}
+.song-timeline {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.song-beat {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-deep);
+  border: 2px solid rgba(168, 85, 247, 0.25);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: all 0.25s;
+}
+.song-beat.active {
+  background: var(--gradient-purple);
+  border-color: transparent;
+  color: white;
+  transform: scale(1.15);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+}
+.song-beat.done {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: var(--success);
+  color: var(--success);
+}
+.song-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.song-controls .btn {
+  flex: 0 1 auto;
+  min-width: 120px;
+  padding: 12px 20px;
+}
+.song-progress-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
