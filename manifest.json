@@ -4,8 +4,8 @@
   "description": "Application pour apprendre la guitare avec détection de notes via micro, accordeur, leçons et exercices.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#1a0b2e",
+  "theme_color": "#1a0b2e",
   "orientation": "any",
   "icons": [
     {

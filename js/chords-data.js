@@ -196,21 +196,21 @@ function drawChordDiagram(chord, size = 160) {
   let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-label="Diagramme ${chord.name}">`;
 
   // Background
-  svg += `<rect width="${w}" height="${h}" fill="#1e293b" rx="8"/>`;
+  svg += `<rect width="${w}" height="${h}" fill="#2a1845" rx="8"/>`;
 
   // Nut
-  svg += `<rect x="${padding}" y="${padding}" width="${w - padding * 2}" height="${nutHeight}" fill="#f1f5f9" rx="1"/>`;
+  svg += `<rect x="${padding}" y="${padding}" width="${w - padding * 2}" height="${nutHeight}" fill="#f8f0ff" rx="1"/>`;
 
   // Frets
   for (let f = 1; f <= frets; f++) {
     const y = padding + nutHeight + f * fretSpacing;
-    svg += `<line x1="${padding}" y1="${y}" x2="${w - padding}" y2="${y}" stroke="#64748b" stroke-width="1.5"/>`;
+    svg += `<line x1="${padding}" y1="${y}" x2="${w - padding}" y2="${y}" stroke="#b8a0d4" stroke-width="1.5"/>`;
   }
 
   // Strings
   for (let s = 0; s < strings; s++) {
     const x = padding + s * stringSpacing;
-    svg += `<line x1="${x}" y1="${padding}" x2="${x}" y2="${padding + nutHeight + frets * fretSpacing}" stroke="#94a3b8" stroke-width="${s === 0 || s === 5 ? 2 : 1.2}"/>`;
+    svg += `<line x1="${x}" y1="${padding}" x2="${x}" y2="${padding + nutHeight + frets * fretSpacing}" stroke="#b8a0d4" stroke-width="${s === 0 || s === 5 ? 2 : 1.2}"/>`;
   }
 
   // Fingers / open / muted
@@ -219,7 +219,7 @@ function drawChordDiagram(chord, size = 160) {
 
   // Base fret number if barre position
   if (displayOffset > 0) {
-    svg += `<text x="${padding - 10}" y="${padding + nutHeight + fretSpacing * 0.7}" fill="#94a3b8" font-size="11" text-anchor="end">${startFret}</text>`;
+    svg += `<text x="${padding - 10}" y="${padding + nutHeight + fretSpacing * 0.7}" fill="#b8a0d4" font-size="11" text-anchor="end">${startFret}</text>`;
   }
 
   for (let s = 0; s < strings; s++) {
@@ -231,14 +231,14 @@ function drawChordDiagram(chord, size = 160) {
       svg += `<text x="${x}" y="${padding - 4}" fill="#ef4444" font-size="12" text-anchor="middle" font-weight="bold">×</text>`;
     } else if (fret === 0) {
       // Open
-      svg += `<circle cx="${x}" cy="${padding - 6}" r="5" fill="none" stroke="#38bdf8" stroke-width="1.8"/>`;
+      svg += `<circle cx="${x}" cy="${padding - 6}" r="5" fill="none" stroke="#a855f7" stroke-width="1.8"/>`;
     } else {
       const displayFret = fret - displayOffset;
       if (displayFret >= 1 && displayFret <= frets) {
         const y = padding + nutHeight + (displayFret - 0.5) * fretSpacing;
-        svg += `<circle cx="${x}" cy="${y}" r="9" fill="#38bdf8"/>`;
+        svg += `<circle cx="${x}" cy="${y}" r="9" fill="#a855f7"/>`;
         if (chord.fingers && chord.fingers[s]) {
-          svg += `<text x="${x}" y="${y + 4}" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="700">${chord.fingers[s]}</text>`;
+          svg += `<text x="${x}" y="${y + 4}" fill="#1a0b2e" font-size="11" text-anchor="middle" font-weight="700">${chord.fingers[s]}</text>`;
         }
       }
     }
@@ -248,7 +248,7 @@ function drawChordDiagram(chord, size = 160) {
   const labels = ['E', 'A', 'D', 'G', 'B', 'e'];
   for (let s = 0; s < strings; s++) {
     const x = padding + s * stringSpacing;
-    svg += `<text x="${x}" y="${h - 4}" fill="#64748b" font-size="9" text-anchor="middle">${labels[s]}</text>`;
+    svg += `<text x="${x}" y="${h - 4}" fill="#b8a0d4" font-size="9" text-anchor="middle">${labels[s]}</text>`;
   }
 
   svg += '</svg>';
